@@ -5,3 +5,4 @@ build/
 *.ilk
 *.lib
 test_input.txt
+portfolio.txt
