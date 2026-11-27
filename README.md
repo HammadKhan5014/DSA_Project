@@ -134,5 +134,5 @@ cmake --build build
 |---|------|--------|---------|
 | 1 | Sardar Hammad Khan | HammadKhan5014 | Integration, Graph DS+algos, CMake, CSVLoader |
 | 2 | Manal Fida | manalfida111 | Linear DS, Stock, Transaction |
-| 3 | Muhammad Waqar | TBD | BST, AVLTree, MaxHeap, MinHeap |
+| 3 | Muhammad Waqar | waqarsamaking | BST, AVLTree, MaxHeap, MinHeap |
 | 4 | Uzair Baig | UzairBaiig | Sorting, Searching, Benchmarks, RiskEngine, Backtracking |
