@@ -67,6 +67,6 @@ for t, _ in ALL:
         w.writerow(["Date", "Open", "High", "Low", "Close", "Volume"])
         w.writerows(rows[t])
 
-print(f"Generated {len(ALL)} tickers x {DAYS} days → data/")
+print(f"Generated {len(ALL)} tickers x {DAYS} days -> data/")
 for t, _ in ALL:
     print(f"  {t:<8}: data/{t}.csv")
