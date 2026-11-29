@@ -74,10 +74,12 @@ src/main.cpp  ──► io/CSVLoader ──► data/*.csv
 | BFS / DFS | `include/algo/GraphAlgo.hpp` | Correlation clusters |
 | Dijkstra | `include/algo/GraphAlgo.hpp` | Shock propagation path |
 | Kruskal + Prim | `include/algo/GraphAlgo.hpp` | Mantegna correlation MST |
-| Insertion Sort | `include/algo/Sorting.hpp` | Benchmarks |
-| Merge Sort | `include/algo/Sorting.hpp` | Returns sorted for VaR (recursive) |
-| Quick Sort | `include/algo/Sorting.hpp` | Benchmarks (median-of-three pivot) |
-| Heap Sort | `include/algo/Sorting.hpp` | Benchmarks |
+| Bubble Sort | `include/algo/Sorting.hpp` | Benchmarks (O(n²), stable, early-exit) |
+| Selection Sort | `include/algo/Sorting.hpp` | Benchmarks (O(n²), in-place) |
+| Insertion Sort | `include/algo/Sorting.hpp` | Benchmarks (O(n²), stable) |
+| Merge Sort | `include/algo/Sorting.hpp` | Returns sorted for VaR (recursive, O(n log n)) |
+| Quick Sort | `include/algo/Sorting.hpp` | Benchmarks (median-of-three pivot, O(n log n) avg) |
+| Heap Sort | `include/algo/Sorting.hpp` | Benchmarks (O(n log n), in-place) |
 | Binary Search | `include/algo/Searching.hpp` | Date lookup in price series |
 | Recursive Backtracking | `include/algo/Backtracking.hpp` | Portfolio optimiser |
 
@@ -102,7 +104,7 @@ src/main.cpp  ──► io/CSVLoader ──► data/*.csv
 | Dijkstra | shortest path | O((V+E) log V) |
 | Kruskal | MST | O(E log E) |
 | Prim | MST | O((V+E) log V) |
-| Insertion Sort | sort | O(n²) |
+| Bubble / Selection / Insertion Sort | sort | O(n²) |
 | Merge / Quick / Heap Sort | sort | O(n log n) |
 | Binary Search | search | O(log n) |
 | Backtracking Optimiser | optimise | O(2^n) worst |
@@ -111,19 +113,29 @@ src/main.cpp  ──► io/CSVLoader ──► data/*.csv
 
 ## Build & Run
 
+> **All code is header-only. Run with a single `g++` command — no CMake needed.**
+
 ```powershell
 # 1. Generate synthetic data (once)
 python tools/generate_data.py
 
-# 2. Configure & build
-cmake -S . -B build
-cmake --build build
+# 2. Compile (single command)
+g++ -std=c++17 -Iinclude src/main.cpp -o analyzer.exe
 
 # 3. Run
-.\build\Debug\analyzer.exe
+.\analyzer.exe
+```
 
-# 4. Run tests
-.\build\Debug\run_tests.exe
+**Requires:** g++ 13+ with C++17 support. On Windows, install [MSYS2](https://www.msys2.org/) and run:
+```
+pacman -S mingw-w64-ucrt-x86_64-gcc
+```
+Then add `C:\msys64\ucrt64\bin` to your PATH.
+
+**Alternative one-liner (if g++ is not in PATH):**
+```powershell
+& "C:\msys64\ucrt64\bin\g++.exe" -std=c++17 -Iinclude src/main.cpp -o analyzer.exe
+.\analyzer.exe
 ```
 
 ---

@@ -6,6 +6,31 @@
 #include <string>
 #include <functional>
 
+// ── Bubble Sort ── O(n²) — stable, in-place
+template<typename T, typename Less = std::less<T>>
+void bubble_sort(DynamicArray<T>& a, Less less = Less{}) {
+    int n = a.size();
+    for (int i = 0; i < n-1; ++i) {
+        bool swapped = false;
+        for (int j = 0; j < n-1-i; ++j) {
+            if (less(a[j+1], a[j])) { T t=a[j]; a[j]=a[j+1]; a[j+1]=t; swapped=true; }
+        }
+        if (!swapped) break;
+    }
+}
+
+// ── Selection Sort ── O(n²) — unstable, in-place
+template<typename T, typename Less = std::less<T>>
+void selection_sort(DynamicArray<T>& a, Less less = Less{}) {
+    int n = a.size();
+    for (int i = 0; i < n-1; ++i) {
+        int min_idx = i;
+        for (int j = i+1; j < n; ++j)
+            if (less(a[j], a[min_idx])) min_idx = j;
+        if (min_idx != i) { T t=a[i]; a[i]=a[min_idx]; a[min_idx]=t; }
+    }
+}
+
 // ── Insertion Sort ── O(n²) — stable, in-place
 template<typename T, typename Less = std::less<T>>
 void insertion_sort(DynamicArray<T>& a, int lo, int hi, Less less = Less{}) {
@@ -109,10 +134,9 @@ inline void benchmark_sorting() {
     std::cout << std::string(66, '-') << "\n";
 
     std::vector<int> sizes = {1000, 10000, 100000};
-    std::vector<std::string> names = {"Insertion","Merge","Quick","Heap"};
+    std::vector<std::string> names = {"Bubble","Selection","Insertion","Merge","Quick","Heap"};
 
     for (int N : sizes) {
-        // Build base arrays
         std::vector<double> base(N);
         for (int i = 0; i < N; ++i) base[i] = (double)rand() / RAND_MAX;
         std::vector<double> sorted_base = base;
@@ -120,10 +144,10 @@ inline void benchmark_sorting() {
         std::vector<double> rev_base = sorted_base;
         std::reverse(rev_base.begin(), rev_base.end());
 
-        // Skip insertion sort for large N (too slow)
-        int start_algo = (N > 10000) ? 1 : 0;
+        // Skip O(n²) sorts for large N (too slow)
+        int start_algo = (N > 10000) ? 3 : 0;
 
-        for (int ai = 0; ai < 4; ++ai) {
+        for (int ai = 0; ai < 6; ++ai) {
             if (ai < start_algo) continue;
             double t_rand = 0, t_sort = 0, t_rev = 0;
 
@@ -131,9 +155,11 @@ inline void benchmark_sorting() {
                 DynamicArray<double> arr;
                 for (double v : src) arr.push_back(v);
                 auto s = now();
-                if      (ai == 0) insertion_sort(arr);
-                else if (ai == 1) merge_sort(arr);
-                else if (ai == 2) quick_sort(arr);
+                if      (ai == 0) bubble_sort(arr);
+                else if (ai == 1) selection_sort(arr);
+                else if (ai == 2) insertion_sort(arr);
+                else if (ai == 3) merge_sort(arr);
+                else if (ai == 4) quick_sort(arr);
                 else              heap_sort(arr);
                 return std::chrono::duration_cast<ms>(now()-s).count();
             };
